@@ -1,4 +1,4 @@
-function ServiceCard({ service }) {
+function ServiceCard({ service, onSupprimer }) {
   return (
     <div className="border rounded-lg p-4 shadow hover:shadow-lg transition">
       <h3 className="text-lg font-bold text-gray-800">{service.title}</h3>
@@ -9,6 +9,11 @@ function ServiceCard({ service }) {
       <p className="text-purple-700 font-semibold mt-2">
         {service.price.toLocaleString()} FCFA
       </p>
+
+    <button className="bg-red-500 text-white px-4 py-2 rounded mt-3 hover:bg-red-600" onClick={() => onSupprimer(service.id)}>
+      Supprimer
+    </button>
+    
     </div>
   )
 }
